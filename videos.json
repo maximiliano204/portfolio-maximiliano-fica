@@ -1,9 +1,9 @@
 [
-  { "link": "https://www.tiktok.com/@mateocrerr/video/7657965735058181383" },
-  { "link": "https://www.tiktok.com/@bauleti__/video/7696742859491396872" },
-  { "link": "https://www.tiktok.com/@facucolman74/video/7667687903031594248" },
-  { "link": "https://www.tiktok.com/@morebeltran10/video/7703386985993424148" },
-  { "link": "https://www.tiktok.com/@bauleti__/video/7704165321401175316" },
-  { "link": "https://www.tiktok.com/@mateocrerr/video/7652849738294873351" },
-  { "link": "https://www.tiktok.com/@facucolman74/video/7679206205817949448" }
+  { "file": "videos/clip-1.mp4", "poster": "videos/clip-1.jpg", "streamer": "Tonali", "link": "https://www.tiktok.com/@mateocrerr/video/7657965735058181383", "likes": 338900, "comments": 208, "shares": 6331 },
+  { "file": "videos/clip-2.mp4", "poster": "videos/clip-2.jpg", "streamer": "Bauleti", "link": "https://www.tiktok.com/@bauleti__/video/7696742859491396872", "likes": 120800, "comments": 84, "shares": 1253 },
+  { "file": "videos/clip-3.mp4", "poster": "videos/clip-3.jpg", "streamer": "Facu Colman", "link": "https://www.tiktok.com/@facucolman74/video/7667687903031594248", "likes": 383600, "comments": 737, "shares": 3656 },
+  { "file": "videos/clip-4.mp4", "poster": "videos/clip-4.jpg", "streamer": "Morena Beltrán", "link": "https://www.tiktok.com/@morebeltran10/video/7703386985993424148", "likes": 30700, "comments": 805, "shares": 493 },
+  { "file": "videos/clip-5.mp4", "poster": "videos/clip-5.jpg", "streamer": "Bauleti", "link": "https://www.tiktok.com/@bauleti__/video/7704165321401175316", "likes": 87400, "comments": 88, "shares": 892 },
+  { "file": "videos/clip-6.mp4", "poster": "videos/clip-6.jpg", "streamer": "Tonali", "link": "https://www.tiktok.com/@mateocrerr/video/7652849738294873351", "likes": 167200, "comments": 832, "shares": 4191 },
+  { "file": "videos/clip-7.mp4", "poster": "videos/clip-7.jpg", "streamer": "Facu Colman", "link": "https://www.tiktok.com/@facucolman74/video/7679206205817949448", "likes": 348400, "comments": 1020, "shares": 33400 }
 ]

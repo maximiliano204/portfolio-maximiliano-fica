@@ -1,8 +1,4 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
 <title>Maximiliano Fica</title>
 <meta name="claude:search" content="Portafolio de Maximiliano Fica, editor de clips de streams para TikTok y Reels. Muestra videos verticales y links a sus trabajos, los streamers con los que trabaja y botones de contacto por WhatsApp e Instagram. Estilo oscuro y minimalista, con animaciones suaves al hacer scroll.">
 <meta name="claude:viewport-fit-sides" content="cover">
@@ -67,7 +63,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: var(--d, 0s); }
+.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0s) + var(--base, 0s)); }
 
 /* Aparecer al hacer scroll: oculto solo hasta que entra en pantalla */
 .js .rv:not(.in) { opacity: 0; }
@@ -133,6 +129,21 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem
 .slide-box video { object-fit: contain; background: #000; }
 .slide-open { display: inline-block; margin-top: 10px; font-size: .88rem; color: var(--accent); text-decoration: none; }
 .slide-open:hover { text-decoration: underline; }
+.slide { flex-basis: min(280px, 74vw); }
+.slide-box.vid { height: auto; aspect-ratio: 9 / 16; background: #000; }
+.slide-box.vid video { object-fit: cover; }
+.slide-info { padding: 12px 4px 0; }
+.slide-info .row1 { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+.slide-info .sname { font-family: var(--font-display); font-weight: 700; font-size: 1rem; letter-spacing: -.01em; }
+.slide-info .slide-open { margin: 0; font-size: .8rem; color: var(--muted); }
+.slide-info .slide-open:hover { color: var(--accent); text-decoration: none; }
+.stats { display: flex; gap: 16px; margin-top: 4px; color: var(--muted); font-size: .85rem; font-variant-numeric: tabular-nums; }
+.st { display: inline-flex; align-items: center; gap: 6px; }
+.st svg { width: 15px; height: 15px; flex: none; opacity: .85; }
+.strip { display: flex; flex-wrap: wrap; gap: 14px clamp(24px, 6vw, 56px); margin: -4px 0 28px; }
+.strip[hidden] { display: none; }
+.strip .n { display: block; font-family: var(--font-display); font-weight: 700; font-size: clamp(1.6rem, 4vw, 2.1rem); letter-spacing: -.03em; line-height: 1.1; }
+.strip .l { color: var(--muted); font-size: .85rem; }
 .track .card { flex: 0 0 min(240px, 70vw); scroll-snap-align: start; }
 .car-nav { display: flex; gap: 10px; justify-content: flex-end; margin-top: 6px; }
 .car-btn { width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 1.2rem; cursor: pointer; transition: border-color .2s, transform .2s, opacity .2s; }
@@ -178,6 +189,68 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem
 .fab.show::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--accent); animation: ping 2.8s ease-out infinite; }
 @keyframes ping { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
 
+/* Detalles extra */
+::selection { background: var(--accent); color: var(--accent-ink); }
+.btn:active, .fab:active, .car-btn:active { transform: scale(.97); }
+.nav-links a { position: relative; padding-block: 4px; }
+.nav-links a::after { content: ""; position: absolute; left: 0; right: 0; bottom: -2px; height: 2px; border-radius: 2px; background: var(--accent); transform: scaleX(0); transform-origin: left; transition: transform .35s cubic-bezier(.2,.7,.2,1); }
+.nav-links a.on { color: var(--fg); }
+.nav-links a.on::after { transform: scaleX(1); }
+.car-prog { flex: 1; height: 2px; background: var(--line); border-radius: 2px; align-self: center; margin-right: 14px; overflow: hidden; }
+.car-prog i { display: block; height: 100%; width: 30%; background: var(--accent); border-radius: 2px; transition: margin-left .12s linear, width .2s; }
+.slide-box { transition: border-color .4s, box-shadow .4s; }
+.slide-box.playing { border-color: var(--accent); box-shadow: 0 0 0 1px var(--accent), 0 20px 50px -20px rgba(138,180,255,.6); }
+.cursor-glow { position: fixed; z-index: -1; left: 0; top: 0; width: 460px; height: 460px; margin: -230px 0 0 -230px; border-radius: 50%; pointer-events: none; opacity: 0; transition: opacity .6s; background: radial-gradient(circle, rgba(138,180,255,.10), transparent 65%); will-change: transform; }
+.cursor-glow.on { opacity: 1; }
+.names li { position: relative; overflow: hidden; }
+.names li::before { content: ""; position: absolute; inset: 0; opacity: 0; transition: opacity .3s; background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(138,180,255,.18), transparent 70%); pointer-events: none; }
+.names li:hover::before { opacity: 1; }
+.names a { position: relative; z-index: 1; }
+@media (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
+
+/* Pantalla de carga, modo claro/oscuro, volver arriba */
+:root { --base: .55s; }
+html.seen { --base: 0s; }
+html.seen .loader { display: none; }
+body { transition: background-color .4s, color .4s; }
+.loader { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-items: center; animation: loaderOut .45s ease .85s both; }
+@keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
+.loader .inner { display: flex; flex-direction: column; align-items: center; }
+.loader .mark { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 2rem; letter-spacing: -.04em; border: 1.5px solid var(--accent); box-shadow: 0 0 50px -10px var(--accent); animation: markIn .6s cubic-bezier(.2,.8,.2,1) both; }
+@keyframes markIn { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
+.loader .bar { position: relative; width: 120px; height: 2px; margin-top: 26px; background: var(--line); overflow: hidden; border-radius: 2px; }
+.loader .bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: fillBar .8s ease-in-out both; }
+@keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+
+.nav-right { display: flex; align-items: center; gap: 22px; }
+.theme-btn { width: 40px; height: 40px; border-radius: 50%; border: 1px solid var(--line); background: transparent; color: var(--fg); display: grid; place-items: center; cursor: pointer; transition: border-color .2s, transform .3s; }
+.theme-btn:hover { border-color: var(--muted); transform: rotate(18deg); }
+.theme-btn svg { width: 18px; height: 18px; }
+.theme-btn .moon { display: none; }
+:root[data-theme="light"] .theme-btn .sun { display: none; }
+:root[data-theme="light"] .theme-btn .moon { display: block; }
+
+.totop { position: fixed; z-index: 30; left: max(16px, env(safe-area-inset-left, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px)); width: 46px; height: 46px; border-radius: 50%; border: 1px solid var(--line); background: var(--surface); color: var(--fg); font-size: 1.15rem; cursor: pointer; opacity: 0; transform: translateY(16px); pointer-events: none; transition: opacity .3s, transform .3s, border-color .2s; }
+.totop.show { opacity: 1; transform: none; pointer-events: auto; }
+.totop:hover { border-color: var(--accent); }
+
+.track.nudge .slide { animation: nudge 1.3s ease-in-out; }
+@keyframes nudge { 0%, 100% { transform: translateX(0); } 40% { transform: translateX(-26px); } }
+
+:root[data-theme="light"] {
+  --bg: #f5f6fa; --surface: #ffffff; --line: #dfe3ee; --fg: #0f1320; --muted: #5a6377;
+  --accent: #3563d8; --accent-2: #7c5cff; --accent-ink: #ffffff; color-scheme: light;
+}
+:root[data-theme="light"] .btn-primary:hover, :root[data-theme="light"] .fab:hover { background: #2a52b8; }
+:root[data-theme="light"] .btn-ghost { background: transparent; }
+:root[data-theme="light"] .glow i { opacity: .12; }
+:root[data-theme="light"] .glow i:nth-child(2) { opacity: .08; }
+:root[data-theme="light"] .cursor-glow { background: radial-gradient(circle, rgba(53,99,216,.10), transparent 65%); }
+:root[data-theme="light"] .slide-box.playing { box-shadow: 0 0 0 1px var(--accent), 0 20px 50px -20px rgba(53,99,216,.45); }
+:root[data-theme="light"] .fab { box-shadow: 0 10px 30px -8px rgba(53,99,216,.4), 0 2px 8px rgba(0,0,0,.15); }
+:root[data-theme="light"] .names li::before { background: radial-gradient(180px circle at var(--mx, 50%) var(--my, 50%), rgba(53,99,216,.14), transparent 70%); }
+@media (prefers-reduced-motion: reduce) { .loader { display: none; } .track.nudge .slide { animation: none; } }
+
 /* Reproductor */
 dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; }
 dialog::backdrop { background: rgba(4,5,8,.88); backdrop-filter: blur(8px); }
@@ -216,20 +289,32 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
   .js .rv:not(.in) { opacity: 1; }
 }
 </style>
-</head>
-<body>
+<script>
+try {
+  if (localStorage.getItem("mf-theme") === "light") document.documentElement.setAttribute("data-theme", "light");
+} catch (e) {}
+try {
+  if (sessionStorage.getItem("mf-seen")) document.documentElement.classList.add("seen");
+  else sessionStorage.setItem("mf-seen", "1");
+} catch (e) {}
+</script>
 
-
+<div class="loader" aria-hidden="true"><div class="inner"><div class="mark">MF</div><div class="bar"></div></div></div>
 <div class="glow" aria-hidden="true"><i></i><i></i></div>
+<div class="cursor-glow" id="cglow" aria-hidden="true"></div>
 
 <div class="wrap">
   <nav class="rise">
     <a class="brand" href="#top">Maximiliano Fica</a>
-    <div class="nav-links">
+    <div class="nav-right"><div class="nav-links">
       <a href="#trabajos">Trabajos</a>
       <a href="#streamers">Streamers</a>
       <a href="#contacto">Contacto</a>
     </div>
+    <button class="theme-btn" id="theme" type="button" aria-label="Cambiar a modo claro">
+      <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.900 4.900l1.400 1.400M17.700 17.700l1.400 1.400M2 12h2M20 12h2M4.900 19.100l1.400-1.400M17.700 6.300l1.400-1.400"/></svg>
+      <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.800A9 9 0 1 1 11.200 3a7 7 0 0 0 9.800 9.800z"/></svg>
+    </button></div>
   </nav>
 
   <header class="hero" id="top">
@@ -253,9 +338,11 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
       <h2>Trabajos</h2>
       <p class="sec-note">Deslizá hacia la derecha para ver más.</p>
     </div>
+    <div class="strip" id="strip" hidden></div>
     <div class="carousel">
       <div class="track" id="grid" tabindex="0" aria-label="Carrusel de videos"></div>
       <div class="car-nav">
+        <div class="car-prog" aria-hidden="true"><i id="prog"></i></div>
         <button class="car-btn" id="prev" type="button" aria-label="Anterior">←</button>
         <button class="car-btn" id="next" type="button" aria-label="Siguiente">→</button>
       </div>
@@ -263,11 +350,12 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
   </section>
 
   <section id="streamers">
-    <div class="sec-head"><h2>Streamers con los que trabajo</h2></div>
+    <div class="sec-head"><h2>Streamers con los que trabajo y trabajé</h2></div>
     <ul class="names">
       <li><a href="https://www.tiktok.com/@bauleti__" target="_blank" rel="noopener">Bauleti <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.tiktok.com/@morebeltran10" target="_blank" rel="noopener">Morena Beltrán <span aria-hidden="true">↗</span></a></li>
       <li><a href="https://www.tiktok.com/@facucolman74" target="_blank" rel="noopener">Facu Colman <span aria-hidden="true">↗</span></a></li>
+      <li><a href="https://www.tiktok.com/@mateocrerr" target="_blank" rel="noopener">Tonali <span aria-hidden="true">↗</span></a></li>
     </ul>
     <p class="names-note">Tocá un nombre para ver su TikTok y sus números reales.</p>
   </section>
@@ -304,6 +392,8 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
     <a href="https://instagram.com/duplamernoski" target="_blank" rel="noopener">@duplamernoski</a>
   </footer>
 </div>
+
+<button class="totop" id="totop" type="button" aria-label="Volver arriba">↑</button>
 
 <a class="fab wa" id="fab" href="#contacto" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp" tabindex="-1">
   <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg>
@@ -347,7 +437,7 @@ function watch(el, delay) {
 }
 function watchStatic() {
   Array.prototype.forEach.call(document.querySelectorAll("section"), function (s) { if (io) io.observe(s); else s.classList.add("in"); });
-  var groups = [".carousel", ".sec-head", ".names li", ".names-note", ".cols > div", ".contact > *", "footer"];
+  var groups = [".strip", ".carousel", ".sec-head", ".names li", ".names-note", ".cols > div", ".contact > *", "footer"];
   groups.forEach(function (sel) {
     Array.prototype.forEach.call(document.querySelectorAll(sel), function (el, i) { watch(el, i * 0.1); });
   });
@@ -366,6 +456,128 @@ watchStatic();
   }
   new IntersectionObserver(function (e) { heroIn = e[0].isIntersecting; upd(); }).observe(document.getElementById("top"));
   new IntersectionObserver(function (e) { contactIn = e[0].isIntersecting; upd(); }, { threshold: 0.25 }).observe(document.getElementById("contacto"));
+})();
+
+// Números que suben al aparecer
+function countUp(strip) {
+  var nums = strip.querySelectorAll(".n");
+  var obs = new IntersectionObserver(function (es) {
+    if (!es[0].isIntersecting) return;
+    obs.disconnect();
+    var t0 = performance.now(), dur = 1400;
+    (function frame(now) {
+      var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
+      Array.prototype.forEach.call(nums, function (el) {
+        var n = +el.getAttribute("data-n");
+        if (t >= 1) { el.textContent = el.getAttribute("data-final"); return; }
+        var v = Math.floor(n * e);
+        el.textContent = el.getAttribute("data-kind") === "count" ? String(Math.round(n * e)) : fmtPlus(v).replace("+", "");
+      });
+      if (t < 1) requestAnimationFrame(frame);
+    })(t0);
+  }, { threshold: 0.6 });
+  obs.observe(strip);
+}
+
+// Resalta en el menú la sección donde estás
+(function () {
+  if (!("IntersectionObserver" in window)) return;
+  var links = {};
+  Array.prototype.forEach.call(document.querySelectorAll(".nav-links a"), function (a) { links[a.getAttribute("href")] = a; });
+  var o = new IntersectionObserver(function (es) {
+    es.forEach(function (e) {
+      if (!e.isIntersecting) return;
+      Object.keys(links).forEach(function (k) { links[k].classList.remove("on"); });
+      var a = links["#" + e.target.id]; if (a) a.classList.add("on");
+    });
+  }, { rootMargin: "-45% 0px -50% 0px" });
+  ["trabajos", "streamers", "contacto"].forEach(function (id) { var el = document.getElementById(id); if (el) o.observe(el); });
+})();
+
+// Luz suave que sigue al mouse (solo computadora)
+(function () {
+  var g = document.getElementById("cglow");
+  if (!g || reduce || !window.matchMedia || !matchMedia("(hover: hover) and (pointer: fine)").matches) return;
+  var x = 0, y = 0, raf = 0;
+  addEventListener("pointermove", function (e) {
+    x = e.clientX; y = e.clientY; g.classList.add("on");
+    if (!raf) raf = requestAnimationFrame(function () { g.style.transform = "translate(" + x + "px," + y + "px)"; raf = 0; });
+  }, { passive: true });
+  document.addEventListener("pointerleave", function () { g.classList.remove("on"); });
+})();
+// Brillo en los nombres de streamers siguiendo el mouse
+Array.prototype.forEach.call(document.querySelectorAll(".names li"), function (li) {
+  li.addEventListener("pointermove", function (e) {
+    var r = li.getBoundingClientRect();
+    li.style.setProperty("--mx", (e.clientX - r.left) + "px");
+    li.style.setProperty("--my", (e.clientY - r.top) + "px");
+  });
+});
+
+// Vista previa al pasar el mouse (sin sonido, solo en computadora)
+var canHover = !!(window.matchMedia && matchMedia("(hover: hover) and (pointer: fine)").matches);
+function attachPreview(box, vid) {
+  if (!canHover) return;
+  function othersPlaying() {
+    return Array.prototype.some.call(grid.querySelectorAll("video"), function (x) { return x !== vid && !x.paused && !x._preview; });
+  }
+  box.addEventListener("mouseenter", function () {
+    if (!vid.paused || othersPlaying()) return;
+    vid._preview = true; vid.muted = true;
+    var pr = vid.play();
+    if (pr && pr.catch) pr.catch(function () { vid._preview = false; });
+  });
+  box.addEventListener("mouseleave", function () {
+    if (!vid._preview) return;
+    vid._preview = false;
+    vid.pause(); vid.currentTime = 0; vid.muted = false;
+  });
+  // Un clic durante la vista previa la convierte en reproducción normal, con sonido
+  vid.addEventListener("click", function (e) {
+    if (!vid._preview) return;
+    e.preventDefault(); e.stopPropagation();
+    vid._preview = false; vid.muted = false;
+    Array.prototype.forEach.call(grid.querySelectorAll("video"), function (x) { if (x !== vid) x.pause(); });
+    setPlaying(vid, true);
+  }, true);
+}
+
+// Un pequeño movimiento, una sola vez, para mostrar que el carrusel se desliza
+(function () {
+  if (reduce || !("IntersectionObserver" in window)) return;
+  var done = false;
+  new IntersectionObserver(function (es, o) {
+    if (done || !es[0].isIntersecting) return;
+    done = true; o.disconnect();
+    setTimeout(function () {
+      if (grid.scrollLeft > 4) return;
+      grid.classList.add("nudge");
+      setTimeout(function () { grid.classList.remove("nudge"); }, 1400);
+    }, 900);
+  }, { threshold: 0.6 }).observe(grid);
+})();
+
+// Modo claro / oscuro
+(function () {
+  var btn = document.getElementById("theme"), root = document.documentElement;
+  function label() {
+    btn.setAttribute("aria-label", root.getAttribute("data-theme") === "light" ? "Cambiar a modo oscuro" : "Cambiar a modo claro");
+  }
+  label();
+  btn.addEventListener("click", function () {
+    var light = root.getAttribute("data-theme") !== "light";
+    if (light) root.setAttribute("data-theme", "light"); else root.removeAttribute("data-theme");
+    try { localStorage.setItem("mf-theme", light ? "light" : "dark"); } catch (e) {}
+    label();
+  });
+})();
+
+// Botón para volver arriba
+(function () {
+  var t = document.getElementById("totop");
+  function upd() { t.classList.toggle("show", scrollY > innerHeight * 0.8); }
+  addEventListener("scroll", upd, { passive: true }); upd();
+  t.addEventListener("click", function () { scrollTo({ top: 0, behavior: reduce ? "auto" : "smooth" }); });
 })();
 
 // Contacto
@@ -395,10 +607,50 @@ function addMeta(el, v) {
   el.appendChild(meta);
 }
 
-// Videos: se leen de videos.json. Cada uno lleva "link" (TikTok) o "file" (MP4)
+// Videos: se leen de videos.json. Cada uno lleva "file" (MP4), "poster", "streamer", "link" (TikTok) y estadísticas (likes, comments, shares)
 function tiktokId(url) {
   var m = /\/(?:video|embed(?:\/v2)?)\/(\d+)/.exec(url || "");
   return m ? m[1] : null;
+}
+function fmt(n) {
+  if (n >= 1e6) return (n / 1e6).toFixed(1).replace(".0", "").replace(".", ",") + " M";
+  if (n >= 1000) return (n / 1000).toFixed(1).replace(".0", "").replace(".", ",") + " K";
+  return String(n);
+}
+function fmtPlus(n) {
+  if (n >= 1e6) return "+" + (Math.floor(n / 1e5) / 10).toString().replace(".", ",") + " M";
+  if (n >= 1e4) return "+" + Math.floor(n / 1000) + " K";
+  return String(n);
+}
+var ICONS = {
+  likes: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 21s-7-4.4-9.3-9C1.2 8.800 3 5 6.700 5c2 0 3.400 1.100 4.300 2.500h2C13.900 6.100 15.300 5 17.300 5 21 5 22.800 8.800 21.300 12c-2.300 4.600-9.300 9-9.300 9z"/></svg>',
+  comments: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12a8 8 0 0 1-11.600 7.100L3 21l1.900-5.400A8 8 0 1 1 21 12z"/></svg>',
+  shares: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 12v7a1 1 0 0 0 1 1h14a1 1 0 0 0 1-1v-7M16 6l-4-4-4 4M12 2v13"/></svg>'
+};
+var LABELS = { likes: "likes", comments: "comentarios", shares: "veces compartido" };
+function statsHtml(v) {
+  var out = "";
+  ["likes", "comments", "shares"].forEach(function (k) {
+    if (typeof v[k] === "number") out += '<span class="st" title="' + fmt(v[k]) + " " + LABELS[k] + '">' + ICONS[k] + fmt(v[k]) + "</span>";
+  });
+  return out ? '<div class="stats">' + out + "</div>" : "";
+}
+function renderStrip(list) {
+  var strip = document.getElementById("strip");
+  var likes = 0, shares = 0, hasStats = false;
+  list.forEach(function (v) {
+    if (typeof v.likes === "number") { likes += v.likes; hasStats = true; }
+    if (typeof v.shares === "number") shares += v.shares;
+  });
+  if (!hasStats) { strip.hidden = true; return; }
+  var animate = !reduce && "IntersectionObserver" in window;
+  function cell(n, kind, label) {
+    var shown = kind === "count" ? String(n) : fmtPlus(n);
+    return '<div><span class="n" data-n="' + n + '" data-kind="' + kind + '" data-final="' + shown + '">' + (animate ? "0" : shown) + '</span><span class="l">' + label + '</span></div>';
+  }
+  strip.innerHTML = cell(list.length, "count", "videos") + cell(likes, "plus", "likes en estos videos") + cell(shares, "plus", "veces compartidos");
+  strip.hidden = false;
+  if (animate) countUp(strip);
 }
 function render(list) {
   grid.innerHTML = "";
@@ -408,7 +660,16 @@ function render(list) {
     slide.className = "slide";
     var box = document.createElement("div");
     box.className = "slide-box";
-    if (id) {
+    if (v.file) {
+      box.className += " vid";
+      var vid = document.createElement("video");
+      vid.src = v.file;
+      if (v.poster) vid.poster = v.poster;
+      vid.controls = true; vid.playsInline = true; vid.preload = "none";
+      vid.setAttribute("controlslist", "nodownload");
+      box.appendChild(vid);
+      attachPreview(box, vid);
+    } else if (id) {
       var f = document.createElement("iframe");
       f.src = "https://www.tiktok.com/embed/" + id;
       f.loading = "lazy";
@@ -416,28 +677,51 @@ function render(list) {
       f.setAttribute("allowfullscreen", "");
       f.title = "Video de TikTok " + (i + 1);
       box.appendChild(f);
-    } else if (v.file) {
-      var vid = document.createElement("video");
-      vid.src = v.file + "#t=0.1";
-      vid.controls = true; vid.playsInline = true; vid.preload = "metadata";
-      box.appendChild(vid);
     } else { return; }
     slide.appendChild(box);
+    var info = document.createElement("div");
+    info.className = "slide-info";
+    var row = document.createElement("div");
+    row.className = "row1";
+    var nm = document.createElement("span");
+    nm.className = "sname"; nm.textContent = v.streamer || "";
+    row.appendChild(nm);
     if (v.link) {
       var a = document.createElement("a");
       a.className = "slide-open"; a.href = v.link; a.target = "_blank"; a.rel = "noopener";
-      a.textContent = "Abrir en TikTok ↗";
-      slide.appendChild(a);
+      a.textContent = "Ver en TikTok ↗";
+      row.appendChild(a);
     }
+    info.appendChild(row);
+    info.insertAdjacentHTML("beforeend", statsHtml(v));
+    slide.appendChild(info);
     grid.appendChild(slide);
   });
+  renderStrip(list);
   navUpdate();
 }
+// Al darle play a un video, se pausan los demás
+function setPlaying(v, on) { var b = v.parentNode; if (b && b.classList) b.classList.toggle("playing", on); }
+grid.addEventListener("play", function (e) {
+  if (e.target._preview) return;
+  Array.prototype.forEach.call(grid.querySelectorAll("video"), function (x) { if (x !== e.target) x.pause(); });
+  setPlaying(e.target, true);
+}, true);
+grid.addEventListener("pause", function (e) { setPlaying(e.target, false); }, true);
+grid.addEventListener("ended", function (e) { setPlaying(e.target, false); }, true);
 var prevB = document.getElementById("prev"), nextB = document.getElementById("next");
 function step() { return Math.max(240, grid.clientWidth * 0.8); }
 function navUpdate() {
   prevB.disabled = grid.scrollLeft < 8;
   nextB.disabled = grid.scrollLeft + grid.clientWidth >= grid.scrollWidth - 8;
+  var prog = document.getElementById("prog");
+  if (prog && grid.scrollWidth > 0) {
+    var w = Math.min(100, grid.clientWidth / grid.scrollWidth * 100);
+    var max = grid.scrollWidth - grid.clientWidth;
+    var r = max > 0 ? grid.scrollLeft / max : 0;
+    prog.style.width = w + "%";
+    prog.style.marginLeft = (r * (100 - w)) + "%";
+  }
 }
 prevB.onclick = function () { grid.scrollBy({ left: -step(), behavior: "smooth" }); };
 nextB.onclick = function () { grid.scrollBy({ left: step(), behavior: "smooth" }); };
@@ -472,5 +756,4 @@ fetch("videos.json").then(function (r) { return r.json(); }).then(function (list
 }).catch(renderEmpty);
 </script>
 
-</body>
-</html>
+</body></html>
