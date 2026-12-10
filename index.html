@@ -6,6 +6,22 @@
 <title>Maximiliano Fica</title>
 <meta name="claude:search" content="Portafolio de Maximiliano Fica, editor de clips de streams para TikTok y Reels. Muestra videos verticales y links a sus trabajos, los streamers con los que trabaja y botones de contacto por WhatsApp e Instagram. Estilo oscuro y minimalista, con animaciones suaves al hacer scroll.">
 <meta name="claude:viewport-fit-sides" content="cover">
+<meta name="description" content="Maximiliano Fica, editor de clips de streams para TikTok y Reels. Clips pensados para retención y alcance.">
+<meta name="theme-color" content="#08090c">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:site_name" content="Maximiliano Fica">
+<meta property="og:title" content="Maximiliano Fica · Editor de clips de streams">
+<meta property="og:description" content="Clips para TikTok y Reels pensados para retención y alcance. Mirá mis trabajos y escribime por WhatsApp.">
+<meta property="og:url" content="https://maximilianofica.vercel.app/">
+<meta property="og:image" content="https://maximilianofica.vercel.app/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Maximiliano Fica · Editor de clips de streams">
+<meta name="twitter:description" content="Clips para TikTok y Reels pensados para retención y alcance.">
+<meta name="twitter:image" content="https://maximilianofica.vercel.app/og.png">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
@@ -145,6 +161,23 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem
 .card.empty:hover { transform: none; box-shadow: none; border-color: var(--line); }
 .card.empty span { color: var(--muted); font-size: .88rem; }
 
+/* Botón flotante de WhatsApp */
+.fab {
+  position: fixed; z-index: 30;
+  right: max(16px, env(safe-area-inset-right, 0px)); bottom: max(16px, env(safe-area-inset-bottom, 0px));
+  display: inline-flex; align-items: center; gap: 10px;
+  padding: 14px 20px; border-radius: 999px; background: var(--accent); color: var(--accent-ink);
+  font: 600 .98rem var(--font-body); text-decoration: none;
+  box-shadow: 0 10px 30px -8px rgba(138,180,255,.55), 0 2px 8px rgba(0,0,0,.4);
+  opacity: 0; transform: translateY(24px) scale(.96); pointer-events: none;
+  transition: opacity .35s, transform .35s cubic-bezier(.2,.7,.2,1), background .15s;
+}
+.fab.show { opacity: 1; transform: none; pointer-events: auto; }
+.fab:hover { background: #a6c5ff; }
+.fab svg { width: 22px; height: 22px; flex: none; }
+.fab.show::before { content: ""; position: absolute; inset: 0; border-radius: inherit; border: 2px solid var(--accent); animation: ping 2.8s ease-out infinite; }
+@keyframes ping { 0% { transform: scale(1); opacity: .6; } 70%, 100% { transform: scale(1.35); opacity: 0; } }
+
 /* Reproductor */
 dialog { border: 0; padding: 0; background: transparent; color: var(--fg); max-width: 100vw; max-height: 100vh; width: 100%; height: 100%; }
 dialog::backdrop { background: rgba(4,5,8,.88); backdrop-filter: blur(8px); }
@@ -272,6 +305,11 @@ footer { border-top: 1px solid var(--line); padding-block: 28px 40px; color: var
   </footer>
 </div>
 
+<a class="fab wa" id="fab" href="#contacto" target="_blank" rel="noopener" aria-label="Escribime por WhatsApp" tabindex="-1">
+  <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.2 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.6-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.9 2.2c.1.2.1.4 0 .5l-.4.6-.4.5c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 1c.3.1.5.2.5.4.1.2.1.8-.1 1.4Z"/></svg>
+  WhatsApp
+</a>
+
 <dialog id="lb" aria-label="Reproductor de video">
   <div class="lb">
     <button class="lb-close" id="lb-close" aria-label="Cerrar">✕</button>
@@ -315,6 +353,20 @@ function watchStatic() {
   });
 }
 watchStatic();
+
+// Botón flotante: aparece al pasar la cabecera y se oculta en la sección de contacto
+(function () {
+  var fab = document.getElementById("fab");
+  if (!("IntersectionObserver" in window)) return;
+  var heroIn = true, contactIn = false;
+  function upd() {
+    var on = !heroIn && !contactIn;
+    fab.classList.toggle("show", on);
+    fab.tabIndex = on ? 0 : -1;
+  }
+  new IntersectionObserver(function (e) { heroIn = e[0].isIntersecting; upd(); }).observe(document.getElementById("top"));
+  new IntersectionObserver(function (e) { contactIn = e[0].isIntersecting; upd(); }, { threshold: 0.25 }).observe(document.getElementById("contacto"));
+})();
 
 // Contacto
 var waUrl = "https://wa.me/" + WHATSAPP + "?text=" + encodeURIComponent(WA_MESSAGE);
