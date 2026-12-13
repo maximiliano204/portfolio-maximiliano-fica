@@ -452,13 +452,23 @@ var lbVideo = document.getElementById("lb-video");
 // ---- Aparecer al hacer scroll ----
 var reduce = window.matchMedia && matchMedia("(prefers-reduced-motion: reduce)").matches;
 var io = null, ioFired = false;
+// Lo que ya está a la vista al cargar espera a que termine la animación de la cabecera
+var introDone = false, introQ = [];
+function onIntro(fn) { if (introDone) fn(); else introQ.push(fn); }
+setTimeout(function () {
+  introDone = true;
+  introQ.splice(0).forEach(function (f) { f(); });
+}, document.documentElement.classList.contains("seen") ? 1250 : 1900);
 function flushReveal() { Array.prototype.forEach.call(document.querySelectorAll(".rv:not(.in), section:not(.in)"), function (el) { el.classList.add("in"); }); }
 if ("IntersectionObserver" in window && !reduce) {
   document.documentElement.classList.add("js");
   io = new IntersectionObserver(function (entries) {
     ioFired = true;
     entries.forEach(function (e) {
-      if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+      if (e.isIntersecting) {
+        io.unobserve(e.target);
+        (function (t) { onIntro(function () { t.classList.add("in"); }); })(e.target);
+      }
     });
   }, { threshold: 0.12, rootMargin: "0px 0px -6% 0px" });
   // Red de seguridad: nada queda invisible si el navegador no avisa, o al llegar al final de la página
@@ -501,6 +511,7 @@ function countUp(strip) {
   var obs = new IntersectionObserver(function (es) {
     if (!es[0].isIntersecting) return;
     obs.disconnect();
+    onIntro(function () {
     var t0 = performance.now(), dur = 1400;
     (function frame(now) {
       var t = Math.min(1, (now - t0) / dur), e = 1 - Math.pow(1 - t, 3);
@@ -512,6 +523,7 @@ function countUp(strip) {
       });
       if (t < 1) requestAnimationFrame(frame);
     })(t0);
+    });
   }, { threshold: 0.6 });
   obs.observe(strip);
 }
