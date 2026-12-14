@@ -1,9 +1,4 @@
-<!doctype html>
-<html lang="es">
-<head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Maximiliano Fica</title>
+<!doctype html><html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover"><title>Maximiliano Fica</title>
 <meta name="claude:search" content="Portafolio de Maximiliano Fica, editor de clips de streams para TikTok y Reels. Muestra videos verticales y links a sus trabajos, los streamers con los que trabaja y botones de contacto por WhatsApp e Instagram. Estilo oscuro y minimalista, con animaciones suaves al hacer scroll.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <meta name="description" content="Maximiliano Fica, editor de clips de streams para TikTok y Reels. Clips pensados para retención y alcance.">
@@ -24,7 +19,9 @@
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Inter:wght@400;500;600&display=swap">
+<link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&display=swap" onload="this.onload=null;this.rel='stylesheet'">
+<noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@700;800&family=Inter:wght@400;500;600&display=swap"></noscript>
+<link rel="preload" as="fetch" href="videos.json" crossorigin="anonymous">
 <style>
 /* Layout: cabecera compacta con nombre y botones, los trabajos arriba de todo, luego streamers, qué hago y contacto. Todo aparece suavemente al hacer scroll. */
 :root {
@@ -56,9 +53,9 @@ body {
 }
 /* luz ambiente que se mueve despacio */
 .glow { position: fixed; inset: 0; z-index: -1; pointer-events: none; overflow: hidden; }
-.glow i { position: absolute; border-radius: 50%; filter: blur(90px); opacity: .22; }
-.glow i:nth-child(1) { width: 520px; height: 520px; background: var(--accent); top: -180px; left: 8%; animation: drift1 16s ease-in-out infinite alternate; }
-.glow i:nth-child(2) { width: 440px; height: 440px; background: var(--accent-2); top: 25%; right: -140px; opacity: .13; animation: drift2 20s ease-in-out infinite alternate; }
+.glow i { position: absolute; border-radius: 50%; opacity: .22; will-change: transform; }
+.glow i:nth-child(1) { width: 700px; height: 700px; background: radial-gradient(circle, var(--accent) 0%, transparent 68%); top: -180px; left: 8%; animation: drift1 16s ease-in-out infinite alternate; }
+.glow i:nth-child(2) { width: 600px; height: 600px; background: radial-gradient(circle, var(--accent-2) 0%, transparent 68%); top: 25%; right: -140px; opacity: .13; animation: drift2 20s ease-in-out infinite alternate; }
 @keyframes drift1 { to { transform: translate(140px, 90px) scale(1.15); } }
 @keyframes drift2 { to { transform: translate(-120px, 120px) scale(1.2); } }
 
@@ -67,7 +64,7 @@ a { color: inherit; }
 :focus-visible { outline: 2px solid var(--accent); outline-offset: 3px; border-radius: 6px; }
 
 @keyframes rise { from { opacity: 0; transform: translateY(24px); } to { opacity: 1; transform: none; } }
-.rise { animation: rise .8s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0s) + var(--base, 0s)); }
+.rise { animation: rise .6s cubic-bezier(.2,.7,.2,1) both; animation-delay: calc(var(--d, 0s) + var(--base, 0s)); }
 
 /* Aparecer al hacer scroll: oculto solo hasta que entra en pantalla */
 .js .rv:not(.in) { opacity: 0; }
@@ -94,7 +91,7 @@ h1 {
   background: linear-gradient(100deg, var(--fg) 30%, var(--accent) 50%, var(--accent-2) 58%, var(--fg) 75%);
   background-size: 250% 100%; background-position: 100% 0;
   -webkit-background-clip: text; background-clip: text; color: transparent;
-  animation: sheen 5s ease-in-out 1s infinite alternate;
+  animation: sheen 5s ease-in-out 1s 2 alternate;
 }
 @keyframes sheen { to { background-position: 0% 0; } }
 .lead { color: var(--muted); font-size: clamp(1.05rem, 2.2vw, 1.2rem); max-width: 50ch; margin: 0 0 28px; }
@@ -213,17 +210,17 @@ h2 { font-family: var(--font-display); font-weight: 700; font-size: clamp(1.7rem
 @media (prefers-reduced-motion: reduce) { .cursor-glow { display: none; } }
 
 /* Pantalla de carga, modo claro/oscuro, volver arriba */
-:root { --base: .55s; }
+:root { --base: .3s; }
 html.seen { --base: 0s; }
 html.seen .loader { display: none; }
 body { transition: background-color .4s, color .4s; }
-.loader { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-items: center; animation: loaderOut .45s ease .85s both; }
+.loader { position: fixed; inset: 0; z-index: 200; background: var(--bg); display: grid; place-items: center; animation: loaderOut .35s ease .45s both; }
 @keyframes loaderOut { to { opacity: 0; visibility: hidden; } }
 .loader .inner { display: flex; flex-direction: column; align-items: center; }
 .loader .mark { width: 84px; height: 84px; border-radius: 22px; display: grid; place-items: center; font-family: var(--font-display); font-weight: 800; font-size: 2rem; letter-spacing: -.04em; border: 1.5px solid var(--accent); box-shadow: 0 0 50px -10px var(--accent); animation: markIn .6s cubic-bezier(.2,.8,.2,1) both; }
 @keyframes markIn { from { opacity: 0; transform: scale(.8); } to { opacity: 1; transform: none; } }
 .loader .bar { position: relative; width: 120px; height: 2px; margin-top: 26px; background: var(--line); overflow: hidden; border-radius: 2px; }
-.loader .bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: fillBar .8s ease-in-out both; }
+.loader .bar::after { content: ""; position: absolute; inset: 0; background: var(--accent); transform-origin: left; animation: fillBar .45s ease-in-out both; }
 @keyframes fillBar { from { transform: scaleX(0); } to { transform: scaleX(1); } }
 
 .nav-right { display: flex; align-items: center; gap: 22px; }
@@ -326,9 +323,7 @@ try {
   else sessionStorage.setItem("mf-seen", "1");
 } catch (e) {}
 </script>
-</head>
-<body>
-
+</head><body>
 <div class="loader" aria-hidden="true"><div class="inner"><div class="mark">MF</div><div class="bar"></div></div></div>
 <div class="glow" aria-hidden="true"><i></i><i></i></div>
 <div class="cursor-glow" id="cglow" aria-hidden="true"></div>
@@ -458,7 +453,7 @@ function onIntro(fn) { if (introDone) fn(); else introQ.push(fn); }
 setTimeout(function () {
   introDone = true;
   introQ.splice(0).forEach(function (f) { f(); });
-}, document.documentElement.classList.contains("seen") ? 1250 : 1900);
+}, document.documentElement.classList.contains("seen") ? 1000 : 1400);
 function flushReveal() { Array.prototype.forEach.call(document.querySelectorAll(".rv:not(.in), section:not(.in)"), function (el) { el.classList.add("in"); }); }
 if ("IntersectionObserver" in window && !reduce) {
   document.documentElement.classList.add("js");
@@ -770,16 +765,24 @@ function render(list) {
       box.className += " vid";
       var vid = document.createElement("video");
       vid.src = v.file;
-      if (v.poster) vid.poster = v.poster;
+      if (v.poster && i < 2) vid.poster = v.poster;
       vid.controls = true; vid.playsInline = true; vid.preload = "none";
       vid.setAttribute("controlslist", "nodownload");
       box.appendChild(vid);
       attachPreview(box, vid);
       (function (b) {
         if (!v.poster) { b.classList.add("ready"); return; }
-        var im = new Image();
-        im.onload = im.onerror = function () { b.classList.add("ready"); };
-        im.src = v.poster;
+        var go = function () {
+          var im = new Image();
+          im.onload = im.onerror = function () { vid.poster = v.poster; b.classList.add("ready"); };
+          im.src = v.poster;
+        };
+        if (i < 2 || !("IntersectionObserver" in window)) { go(); return; }
+        var io = new IntersectionObserver(function (es) {
+          if (es[0].isIntersecting) { io.disconnect(); go(); }
+        }, { root: grid, rootMargin: "0px 500px 0px 500px" });
+        io.observe(b);
+        setTimeout(function () { io.disconnect(); go(); }, 6000);
       })(box);
     } else if (id) {
       var f = document.createElement("iframe");
@@ -868,6 +871,4 @@ fetch("videos.json").then(function (r) { return r.json(); }).then(function (list
   if (list && list.length) render(list); else renderEmpty();
 }).catch(renderEmpty);
 </script>
-
-</body>
-</html>
+</body></html>
